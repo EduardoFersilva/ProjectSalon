@@ -20,22 +20,33 @@
 
       <div class="form-group">
         <label class="form-label" for="wedding-date">Data do casamento</label>
-        <input
-            id="wedding-date"
-            v-model="date"
-            class="form-input"
-            type="date"
-            :min="today"
-        >
+        <div class="date-field">
+          <input
+              id="wedding-date"
+              v-model="date"
+              class="form-input"
+              :class="{ 'is-empty': !date }"
+              type="date"
+              :min="today"
+          >
+          <span v-if="!date" class="date-placeholder">Selecione a data</span>
+        </div>
       </div>
 
       <button class="btn-whatsapp" type="button" @click="send">Pedir orçamento de noiva</button>
     </div>
-    <div class="content-photo">
+    <div
+        class="content-photo"
+        @pointerdown="onPointerDown"
+        @pointerup="onPointerUp"
+        @pointercancel="onPointerCancel"
+        @pointerleave="onPointerUp"
+    >
       <img
           v-for="(image, index) in images"
           :key="image"
           class="photo"
+          draggable="false"
           :class="{ active: index === current }"
           :src="image"
           :alt="`Noiva ${index + 1} - La Paz Hair Studio`"
@@ -71,7 +82,8 @@ export default {
       date: '',
       images: [bride1, bride2, bride3],
       current: 0,
-      timer: null
+      timer: null,
+      dragStartX: null
     }
   },
 
@@ -101,6 +113,33 @@ export default {
 
     next () {
       this.current = (this.current + 1) % this.images.length
+    },
+
+    prev () {
+      this.current = (this.current - 1 + this.images.length) % this.images.length
+    },
+
+    onPointerDown (event) {
+      if (event.target.closest('.dot')) return
+      this.dragStartX = event.clientX
+      this.stopTimer()
+    },
+
+    onPointerUp (event) {
+      if (this.dragStartX === null) return
+      const distance = event.clientX - this.dragStartX
+      this.dragStartX = null
+
+      if (Math.abs(distance) > 40) {
+        distance < 0 ? this.next() : this.prev()
+      }
+      this.startTimer()
+    },
+
+    onPointerCancel () {
+      if (this.dragStartX === null) return
+      this.dragStartX = null
+      this.startTimer()
     },
 
     goTo (index) {

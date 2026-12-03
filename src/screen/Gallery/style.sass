@@ -73,6 +73,9 @@
         letter-spacing: 1px
         color: $mute
 
+    .content-dots
+      display: none
+
     .posts-card
       position: absolute
       right: 20px
@@ -154,44 +157,69 @@
         width: 100%
 
     .content-grid
-      display: flex
-      gap: 12px
-      overflow-x: auto
-      scroll-snap-type: x mandatory
-      -webkit-overflow-scrolling: touch
-      overscroll-behavior-x: contain
-      scrollbar-width: none
-      padding-bottom: 8px
-
-      &::-webkit-scrollbar
-        display: none
+      position: relative
+      display: block
+      aspect-ratio: 4 / 5
+      overflow: hidden
+      border-radius: 14px
+      background: $bg-secondary
+      touch-action: pan-y
+      user-select: none
+      cursor: grab
 
       .work
-        flex: 0 0 78%
-        height: 340px
-        border-radius: 14px
-        scroll-snap-align: start
+        position: absolute
+        inset: 0
+        height: auto
+        border-radius: 0
+        box-shadow: none
+        opacity: 0
+        pointer-events: none
+        transition: opacity 1s ease
 
-        &.work-3
-          flex: 0 0 88%
+        &.active
+          opacity: 1
+          pointer-events: auto
+
+        @media (prefers-reduced-motion: reduce)
+          transition: none
+
+        .photo
+          -webkit-user-drag: none
+
+      .content-dots
+        position: absolute
+        left: 50%
+        bottom: 16px
+        transform: translateX(-50%)
+        z-index: 2
+        display: flex
+        align-items: center
+        gap: 10px
+
+        .dot
+          position: relative
+          width: 8px
+          height: 8px
+          padding: 0
+          background: rgba(255, 255, 255, 0.6)
+          border: none
+          border-radius: 999px
+          cursor: pointer
+          transition: width 0.3s ease, background 0.3s ease
+
+          &.active
+            width: 24px
+            background: $bg
+
+          &::after
+            content: ''
+            position: absolute
+            inset: -12px -5px
 
       .posts-card
-        right: 12px
-        bottom: 12px
-        max-width: calc(100% - 24px)
-        padding: 12px 16px
-        border-radius: 14px
-
-        .posts-title
-          font-size: 1rem
-
-        .posts-text
-          font-size: 0.8rem
+        display: none
 
   @media (max-width: 360px)
-    .content-grid .work
-      flex-basis: 84%
-      height: 300px
-
-      &.work-3
-        flex-basis: 90%
+    .content-grid
+      aspect-ratio: 1 / 1

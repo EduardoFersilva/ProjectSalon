@@ -11,20 +11,38 @@
       <button class="btn-instagram" type="button" @click="openInstagram">Ver mais no Instagram</button>
     </div>
 
-    <div class="content-grid">
+    <div
+        class="content-grid"
+        @pointerdown="onPointerDown"
+        @pointerup="onPointerUp"
+        @pointercancel="onPointerCancel"
+        @pointerleave="onPointerUp"
+    >
       <div
           v-for="(image, index) in works"
           :key="index"
           class="work"
-          :class="`work-${index + 1}`"
+          :class="[`work-${index + 1}`, { active: index === current }]"
       >
-        <img v-if="image" class="photo" :src="image" :alt="`Trabalho ${index + 1} - La Paz Hair Studio`">
+        <img v-if="image" class="photo" draggable="false" :src="image" :alt="`Trabalho ${index + 1} - La Paz Hair Studio`">
         <span v-else class="photo-label">Foto do trabalho</span>
 
         <div v-if="index === 2" class="posts-card">
           <strong class="posts-title">+900 publicações</strong>
           <span class="posts-text">no Instagram @{{ instagram }}</span>
         </div>
+      </div>
+
+      <div class="content-dots">
+        <button
+            v-for="(image, index) in works"
+            :key="index"
+            class="dot"
+            :class="{ active: index === current }"
+            type="button"
+            :aria-label="`Ver foto ${index + 1}`"
+            @click="goTo(index)"
+        ></button>
       </div>
     </div>
   </div>
@@ -41,11 +59,68 @@ export default {
   data () {
     return {
       instagram: 'lapazhairstudio',
-      works: [photo1, photo2, photo3]
+      works: [photo1, photo2, photo3],
+      current: 0,
+      timer: null,
+      dragStartX: null
     }
   },
 
+  mounted () {
+    this.startTimer()
+  },
+
+  beforeUnmount () {
+    this.stopTimer()
+  },
+
   methods: {
+    startTimer () {
+      this.stopTimer()
+      this.timer = setInterval(this.next, 8000)
+    },
+
+    stopTimer () {
+      clearInterval(this.timer)
+    },
+
+    next () {
+      this.current = (this.current + 1) % this.works.length
+    },
+
+    prev () {
+      this.current = (this.current - 1 + this.works.length) % this.works.length
+    },
+
+    onPointerDown (event) {
+      if (event.target.closest('.dot')) return
+      if (window.matchMedia('(max-width: 600px)').matches === false) return
+      this.dragStartX = event.clientX
+      this.stopTimer()
+    },
+
+    onPointerUp (event) {
+      if (this.dragStartX === null) return
+      const distance = event.clientX - this.dragStartX
+      this.dragStartX = null
+
+      if (Math.abs(distance) > 40) {
+        distance < 0 ? this.next() : this.prev()
+      }
+      this.startTimer()
+    },
+
+    onPointerCancel () {
+      if (this.dragStartX === null) return
+      this.dragStartX = null
+      this.startTimer()
+    },
+
+    goTo (index) {
+      this.current = index
+      this.startTimer()
+    },
+
     openInstagram () {
       window.open(`https://www.instagram.com/${this.instagram}/`, '_blank', 'noopener')
     }
