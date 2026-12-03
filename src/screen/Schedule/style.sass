@@ -1,0 +1,323 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+@import '@/styles/buttons'
+
+.main
+  width: 100%
+  min-height: 750px
+  +page-padding
+  box-sizing: border-box
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 48px
+  background: $bg-secondary
+
+  .content-info
+    flex: 1 1 0
+    min-width: 0
+    max-width: 640px
+    display: flex
+    flex-direction: column
+    gap: 25px
+
+    .text-title
+      font-size: clamp(2.1rem, 1rem + 3.4vw, 2.9rem)
+      font-weight: 700
+      line-height: 1.05
+      letter-spacing: -2px
+      margin: 0
+
+    .text-description
+      font-size: 1.1rem
+      font-weight: 400
+      color: $mute
+
+    .content-photo
+      position: relative
+      flex: 1
+      min-height: 339.2px
+      border-radius: 16px
+      overflow: hidden
+
+      .photo
+        position: absolute
+        inset: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+
+  .content-form
+    --form-gap: 35px
+    flex: 0 1 550px
+    min-width: 0
+    width: 100%
+    box-sizing: border-box
+    display: flex
+    flex-direction: column
+    gap: var(--form-gap)
+    padding: 30px
+    background: $bg
+    border: 1px solid $line
+    border-radius: 16px
+    box-shadow: 0 24px 60px rgba(177, 24, 44, 0.07)
+
+    .form-group
+      display: flex
+      flex-direction: column
+      gap: 5px
+
+    .form-label
+      display: flex
+      align-items: center
+      gap: 10px
+      font-size: 0.9rem
+      font-weight: 700
+      color: $ink
+      margin: 0
+
+    .content-chips
+      display: flex
+      flex-wrap: wrap
+      gap: 10px
+
+      .chip
+        flex: 1 1 calc((100% - 20px) / 3)
+        min-width: 0
+        padding: 10px 18px
+        background: $bg
+        color: $ink
+        border: 1px solid $line
+        border-radius: 10px
+        font-family: inherit
+        font-size: 0.95rem
+        font-weight: 500
+        cursor: pointer
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease
+
+        &:hover
+          border-color: $accent
+          color: $accent
+
+        &.selected
+          background: $accent
+          border-color: $accent
+          color: $on-accent
+
+    .form-input
+      width: 100%
+      box-sizing: border-box
+      height: 54px
+      padding: 0 16px
+      margin: 0
+      background: $bg
+      color: $ink
+      border: 1px solid $line
+      border-radius: 12px
+      font-family: inherit
+      font-size: 1rem
+      transition: border-color 0.2s ease, background 0.2s ease
+
+      &:focus
+        outline: none
+        border-color: $accent
+        background: $bg
+
+      &::placeholder
+        color: $mute
+
+    .select
+      position: relative
+
+      .select-trigger
+        width: 100%
+        box-sizing: border-box
+        height: 54px
+        padding: 0 16px
+        display: flex
+        align-items: center
+        justify-content: space-between
+        background: $bg
+        color: $ink
+        border: 1px solid $line
+        border-radius: 12px
+        font-family: inherit
+        font-size: 1rem
+        text-align: left
+        cursor: pointer
+        transition: border-color 0.2s ease, background 0.2s ease
+
+        &:hover
+          border-color: $accent
+
+        &:focus
+          outline: none
+          border-color: $accent
+          background: $bg
+
+        &.open
+          border-color: $accent
+          background: $bg
+
+          .arrow
+            transform: rotate(180deg)
+
+        .arrow
+          color: $mute
+          transition: transform 0.25s ease
+
+      .select-list
+        position: absolute
+        top: calc(100% + 8px)
+        left: 0
+        right: 0
+        z-index: 10
+        margin: 0
+        padding: 6px
+        list-style: none
+        background: $bg
+        border: 1px solid $line
+        border-radius: 14px
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12)
+
+      .select-option
+        display: flex
+        align-items: center
+        justify-content: space-between
+        padding: 12px 14px
+        border-radius: 10px
+        font-size: 1rem
+        color: $ink
+        cursor: pointer
+        transition: background 0.15s ease
+
+        &:hover
+          background: $bg-secondary
+
+        &.active
+          color: $accent
+          font-weight: 600
+
+        .check
+          color: $accent
+
+      .dropdown-enter-active, .dropdown-leave-active
+        transition: opacity 0.15s ease, transform 0.15s ease
+
+      .dropdown-enter, .dropdown-enter-from, .dropdown-leave-to
+        opacity: 0
+        transform: translateY(-6px)
+
+    .btn-whatsapp
+      +btn-primary
+
+    .form-hint
+      margin: calc(var(--form-gap) * -0.4) 0 0
+      text-align: center
+      font-size: 0.82rem
+      color: $mute
+
+  @media (max-width: 1200px)
+    gap: 36px
+
+    .content-info
+      gap: 20px
+
+      .text-title
+        letter-spacing: -1.5px
+
+    .content-form
+      --form-gap: 28px
+      padding: 26px
+
+  @media (max-width: 960px)
+    min-height: 0
+    flex-direction: column
+    align-items: center
+    justify-content: flex-start
+    gap: 28px
+    padding-top: 48px
+    padding-bottom: 56px
+
+    .content-info
+      display: contents
+
+      .text-title
+        order: 1
+        width: 100%
+        max-width: 640px
+        font-size: clamp(2rem, 1.4rem + 3vw, 2.6rem)
+        letter-spacing: -1.5px
+
+        br
+          display: none
+
+      .text-description
+        order: 2
+        width: 100%
+        max-width: 640px
+        margin: -12px 0 0
+        font-size: 1.05rem
+        line-height: 1.5
+
+      .content-photo
+        order: 4
+        flex: none
+        width: 100%
+        max-width: 640px
+        min-height: 0
+        aspect-ratio: 16 / 9
+
+    .content-form
+      order: 3
+      flex: none
+      max-width: 640px
+
+  @media (max-width: 600px)
+    gap: 22px
+    padding-top: 32px
+    padding-bottom: 40px
+
+    .content-info
+      .text-title
+        font-size: clamp(1.75rem, 1.2rem + 3.4vw, 2.1rem)
+        line-height: 1.1
+        letter-spacing: -1px
+
+      .text-description
+        margin-top: -8px
+        font-size: 1rem
+
+      .content-photo
+        aspect-ratio: 4 / 3
+        border-radius: 14px
+
+    .content-form
+      --form-gap: 24px
+      padding: 20px 16px
+      border-radius: 14px
+      box-shadow: 0 16px 40px rgba(177, 24, 44, 0.07)
+
+      .content-chips
+        gap: 8px
+
+        .chip
+          flex: 1 1 calc((100% - 8px) / 2)
+          min-height: 46px
+          padding: 10px 12px
+          font-size: 0.92rem
+
+      .form-input,
+      .select .select-trigger
+        height: 52px
+
+      .select .select-option
+        padding: 14px
+
+  @media (max-width: 360px)
+    .content-form
+      padding: 18px 14px
+
+      .content-chips .chip
+        font-size: 0.88rem
+        padding: 10px 8px

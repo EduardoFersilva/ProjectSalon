@@ -1,0 +1,260 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+@import '@/styles/buttons'
+
+=hero-bp($max)
+  @media (max-width: #{$max})
+    @content
+
+.main
+  width: 100%
+  height: 750px
+  +page-padding
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: clamp(32px, 5vw, 72px)
+  background: $bg
+  box-sizing: border-box
+
+  .content-info
+    display: flex
+    flex-direction: column
+    gap: 25px
+    min-width: 0
+
+    .text-address
+      text-transform: uppercase
+      font-size: 0.8rem
+      font-weight: 300
+      letter-spacing: 2px
+      color: $mute
+
+    .text-main
+      font-size: clamp(2.4rem, 5.4vw, 4rem)
+      font-weight: 700
+      line-height: 1.05
+      letter-spacing: -0.03em
+      margin: 0
+
+      span
+        color: $accent
+
+    .text-description
+      font-size: clamp(1rem, 1.6vw, 1.1rem)
+      line-height: 1.6
+      font-weight: 400
+      color: $mute
+      max-width: 52ch
+
+    .content-buttons
+      display: flex
+      align-items: center
+      gap: 15px
+
+      .btn-schedule
+        +btn-primary
+
+      .btn-instagram
+        +btn-secondary
+
+    .content-proof
+      display: flex
+      align-items: center
+      gap: 24px
+
+      .proof-item
+        display: flex
+        flex-direction: column
+        gap: 2px
+
+      .proof-value
+        font-size: 1rem
+        font-weight: 700
+        color: $ink
+
+      .proof-stars
+        font-size: 1rem
+        letter-spacing: 3px
+        color: $accent
+
+      .proof-label
+        font-size: 0.9rem
+        color: $mute
+
+      .proof-divider
+        flex-shrink: 0
+        width: 1px
+        height: 40px
+        background: $line
+
+  .content-photo
+    position: relative
+    flex-shrink: 0
+    width: min(500px, 44%)
+    height: calc(100% - 100px)
+    background: $tint
+    border-radius: 16px
+
+    .photo
+      display: block
+      width: 100%
+      height: 100%
+      object-fit: cover
+      border-radius: 16px
+
+    .hours-card
+      position: absolute
+      left: -28px
+      bottom: 32px
+      display: flex
+      flex-direction: column
+      gap: 4px
+      padding: 18px 20px
+      background: $bg
+      border: 1px solid $line
+      border-radius: 14px
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08)
+
+      .hours-title
+        font-size: 1.1rem
+        font-weight: 700
+        color: $ink
+
+      .hours-text
+        font-size: 0.85rem
+        color: $mute
+
++hero-bp(1100px)
+  .main
+    height: 680px
+
+    .content-info
+      gap: 22px
+
+    .content-photo
+      width: min(440px, 44%)
+
+      .hours-card
+        left: -18px
+        bottom: 26px
+
++hero-bp(900px)
+  .main
+    height: auto
+    flex-direction: column
+    align-items: stretch
+    justify-content: flex-start
+    gap: 40px
+    padding-top: 48px
+    padding-bottom: 56px
+
+    .content-info
+      gap: 22px
+
+      .text-main
+        font-size: clamp(2.4rem, 7.4vw, 3.4rem)
+
+    .content-photo
+      width: 100%
+      height: auto
+      aspect-ratio: 16 / 10
+
+      .hours-card
+        left: 20px
+        bottom: 20px
+
++hero-bp(600px)
+  .main
+    gap: 32px
+    padding-top: 32px
+    padding-bottom: 40px
+
+    .content-info
+      gap: 20px
+
+      .text-address
+        font-size: 0.72rem
+        letter-spacing: 1.5px
+        line-height: 1.5
+
+      .text-main
+        font-size: clamp(2.1rem, 9.6vw, 2.7rem)
+        letter-spacing: -0.025em
+        text-wrap: balance
+
+        .br-title
+          display: none
+
+      .text-description
+        font-size: 1rem
+        max-width: none
+
+        .br-desc
+          display: none
+
+      .content-buttons
+        flex-direction: column
+        align-items: stretch
+        gap: 12px
+
+        .btn-schedule,
+        .btn-instagram
+          width: 100%
+          min-height: 52px
+          justify-content: center
+          text-align: center
+
+      .content-proof
+        flex-direction: column
+        align-items: flex-start
+        gap: 14px
+        padding: 16px 18px
+        border: 1px solid $line
+        border-radius: 14px
+
+        .proof-divider
+          width: 100%
+          height: 1px
+
+    .content-photo
+      aspect-ratio: 4 / 5
+      max-height: 520px
+      border-radius: 14px
+
+      .photo
+        border-radius: 14px
+
+      .hours-card
+        left: 14px
+        right: 14px
+        bottom: 14px
+        padding: 14px 16px
+        border-radius: 12px
+        flex-direction: row
+        align-items: center
+        justify-content: space-between
+        gap: 12px
+
+        .hours-title
+          font-size: 1rem
+
+        .hours-text
+          font-size: 0.9rem
+
++hero-bp(360px)
+  .main
+    .content-info
+      .text-main
+        font-size: 1.95rem
+
+      .content-proof
+        padding: 14px
+
+    .content-photo
+      aspect-ratio: 1 / 1
+
+      .hours-card
+        flex-direction: column
+        align-items: flex-start
+        gap: 2px

@@ -1,0 +1,5 @@
+$content-max: 1300px
+
+@mixin page-padding
+  padding-left: max(20px, calc((100% - #{$content-max}) / 2))
+  padding-right: max(20px, calc((100% - #{$content-max}) / 2))

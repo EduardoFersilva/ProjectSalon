@@ -1,0 +1,102 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+
+.main
+  box-sizing: border-box
+  width: 100%
+  min-height: 750px
+  +page-padding
+  padding-top: 80px
+  padding-bottom: 80px
+  display: flex
+  flex-direction: column
+  gap: 40px
+  background: $bg
+
+  .content-header
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+    .text-title
+      font-size: clamp(2.1rem, 1rem + 3.4vw, 2.9rem)
+      font-weight: 700
+      line-height: 1.05
+      letter-spacing: -2px
+      margin: 0
+
+    .text-description
+      font-size: 1.1rem
+      font-weight: 400
+      color: $mute
+
+  .content-photo
+    position: relative
+    flex: 1
+    min-height: clamp(380px, 42vw, 550px)
+    border-radius: 16px
+    overflow: hidden
+
+    .photo
+      position: absolute
+      inset: 0
+      width: 100%
+      height: 100%
+      object-fit: cover
+      object-position: center 15%
+
+  @media (max-width: 1200px)
+    min-height: 0
+    padding-top: 72px
+    padding-bottom: 72px
+    gap: 32px
+
+    .content-header .text-title
+      letter-spacing: -1.5px
+
+  @media (max-width: 960px)
+    padding-top: 56px
+    padding-bottom: 56px
+    gap: 28px
+
+    .content-header
+      gap: 14px
+
+      .text-title
+        font-size: clamp(2rem, 1.4rem + 3vw, 2.6rem)
+        max-width: 640px
+
+      .text-description
+        margin: 0
+        max-width: 640px
+        font-size: 1.05rem
+        line-height: 1.5
+
+    .content-photo
+      flex: none
+      min-height: 0
+      aspect-ratio: 4 / 3
+
+  @media (max-width: 600px)
+    padding-top: 40px
+    padding-bottom: 48px
+    gap: 24px
+
+    .content-header
+      gap: 12px
+
+      .text-title
+        font-size: clamp(1.75rem, 1.2rem + 3.4vw, 2.1rem)
+        line-height: 1.1
+        letter-spacing: -1px
+
+      .text-description
+        font-size: 1rem
+
+    .content-photo
+      aspect-ratio: 5 / 4
+      border-radius: 14px
+
+  @media (max-width: 360px)
+    .content-photo
+      aspect-ratio: 1 / 1

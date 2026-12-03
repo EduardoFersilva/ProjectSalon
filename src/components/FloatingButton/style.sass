@@ -1,0 +1,11 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+@import '@/styles/buttons'
+
+.main
+  +btn-primary
+  position: fixed
+  right: 20px
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px))
+  z-index: 100
+  font-size: 0.9rem

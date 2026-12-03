@@ -1,0 +1,196 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+@import '@/styles/buttons'
+
+.main
+  box-sizing: border-box
+  width: 100%
+  min-height: 750px
+  +page-padding
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 56px
+  background: $bg-secondary
+
+  .content-photo
+    position: relative
+    flex: 0 1 500px
+    min-width: 0
+    aspect-ratio: 5 / 6
+    background: $bg-secondary
+    border-radius: 16px
+    overflow: hidden
+
+    .photo
+      position: absolute
+      inset: 0
+      width: 100%
+      height: 100%
+      object-fit: cover
+      object-position: top
+      opacity: 0
+      transition: opacity 1s ease
+
+      &.active
+        opacity: 1
+
+      @media (prefers-reduced-motion: reduce)
+        transition: none
+
+    .content-dots
+      position: absolute
+      left: 50%
+      bottom: 20px
+      transform: translateX(-50%)
+      display: flex
+      align-items: center
+      gap: 8px
+
+      .dot
+        position: relative
+        width: 8px
+        height: 8px
+        padding: 0
+        background: rgba(255, 255, 255, 0.6)
+        border: none
+        border-radius: 999px
+        cursor: pointer
+        transition: width 0.3s ease, background 0.3s ease
+
+        &.active
+          width: 24px
+          background: $bg
+
+  .content-info
+    flex: 1 1 0
+    min-width: 0
+    max-width: 600px
+    display: flex
+    flex-direction: column
+    gap: 25px
+
+    .text-title
+      font-size: clamp(2.1rem, 1rem + 3.4vw, 2.9rem)
+      font-weight: 700
+      line-height: 1.05
+      letter-spacing: -2px
+      margin: 0
+
+    .text-description
+      font-size: 1.1rem
+      font-weight: 400
+      color: $mute
+
+    .form-group
+      display: flex
+      flex-direction: column
+      gap: 8px
+
+    .form-label
+      font-size: 0.9rem
+      font-weight: 700
+      color: $ink
+      margin: 0
+
+    .form-input
+      width: 100%
+      height: 54px
+      padding: 0 16px
+      box-sizing: border-box
+      background: $bg
+      color: $ink
+      border: 1px solid $line
+      border-radius: 12px
+      font-family: inherit
+      font-size: 1rem
+      transition: border-color 0.2s ease, background 0.2s ease
+
+      &:focus
+        outline: none
+        border-color: $accent
+        background: $bg
+
+      &::-webkit-calendar-picker-indicator
+        cursor: pointer
+
+    .btn-whatsapp
+      +btn-primary
+
+  @media (max-width: 1200px)
+    gap: 40px
+
+    .content-info
+      gap: 20px
+
+      .text-title
+        letter-spacing: -1.5px
+
+  @media (max-width: 960px)
+    min-height: 0
+    flex-direction: column
+    align-items: center
+    justify-content: flex-start
+    gap: 36px
+    padding-top: 64px
+    padding-bottom: 64px
+
+    .content-info
+      flex: none
+      width: 100%
+      max-width: 640px
+
+      .text-title
+        font-size: clamp(2rem, 1.4rem + 3vw, 2.6rem)
+
+        br
+          display: none
+
+      .text-description
+        font-size: 1.05rem
+        line-height: 1.5
+
+    .content-photo
+      flex: none
+      width: 100%
+      max-width: 640px
+      aspect-ratio: 4 / 3
+
+  @media (max-width: 600px)
+    gap: 28px
+    padding-top: 40px
+    padding-bottom: 48px
+
+    .content-info
+      gap: 18px
+
+      .text-title
+        font-size: clamp(1.75rem, 1.2rem + 3.4vw, 2.1rem)
+        line-height: 1.1
+        letter-spacing: -1px
+
+      .text-description
+        font-size: 1rem
+
+      .form-input
+        height: 52px
+
+      .btn-whatsapp
+        width: 100%
+
+    .content-photo
+      aspect-ratio: 4 / 5
+      border-radius: 14px
+
+      .content-dots
+        bottom: 16px
+        gap: 10px
+
+        .dot::after
+          content: ''
+          position: absolute
+          inset: -12px -5px
+
+  @media (max-width: 360px)
+    .content-photo
+      aspect-ratio: 1 / 1

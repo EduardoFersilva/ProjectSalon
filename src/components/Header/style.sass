@@ -1,0 +1,299 @@
+@import '@/styles/colors'
+@import '@/styles/layout'
+
+$status-open: #1f9d55
+$status-open-bg: #e8f6ee
+$status-closed: #8a8a8a
+$status-closed-bg: #f3f3f3
+$header-h: 80px
+$header-h-mobile: 64px
+$bp-compact: 1100px
+$bp-menu: 900px
+$bp-small: 480px
+
+.main
+  position: sticky
+  top: 0
+  z-index: 100
+  width: 100%
+  height: $header-h
+  +page-padding
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 24px
+  background: $bg
+  border-bottom: 1px solid #e3e3e3
+  transition: box-shadow .2s ease
+
+  &.is-scrolled
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .06)
+
+  .logo-link
+    display: flex
+    align-items: center
+    flex-shrink: 0
+
+  img
+    display: block
+    width: auto
+    height: 35px
+    cursor: pointer
+
+  .nav
+    flex: 1
+    display: flex
+    justify-content: center
+    min-width: 0
+
+  .menu
+    display: flex
+    gap: 28px
+    list-style: none
+    margin: 0
+    padding: 0
+
+    li a
+      position: relative
+      display: inline-block
+      padding: 6px 0
+      text-decoration: none
+      color: $mute
+      font-size: 1rem
+      font-weight: 500
+      transition: color .15s ease
+
+      &::after
+        content: ''
+        position: absolute
+        left: 0
+        right: 0
+        bottom: 0
+        height: 2px
+        border-radius: 2px
+        background: currentColor
+        transform: scaleX(0)
+        transform-origin: left
+        transition: transform .2s ease
+
+      &:hover,
+      &.is-active
+        color: $ink
+
+      &.is-active::after
+        transform: scaleX(1)
+
+      &:focus-visible
+        outline: 2px solid $ink
+        outline-offset: 4px
+        border-radius: 4px
+
+  .status
+    display: flex
+    align-items: center
+    gap: 10px
+    padding: 10px 18px
+    border-radius: 999px
+    background: $status-closed-bg
+    color: $mute
+    font-size: .9rem
+    font-weight: 600
+    white-space: nowrap
+
+    .status-dot
+      position: relative
+      flex-shrink: 0
+      width: 8px
+      height: 8px
+      border-radius: 50%
+      background: $status-closed
+
+    &.is-open
+      background: $status-open-bg
+      color: darken($status-open, 12%)
+
+      .status-dot
+        background: $status-open
+
+        &::after
+          content: ''
+          position: absolute
+          inset: 0
+          border-radius: 50%
+          background: $status-open
+          animation: status-pulse 1.8s ease-out infinite
+
+  .status--panel
+    display: none
+
+  .backdrop
+    display: none
+
+  .burger
+    display: none
+    flex-direction: column
+    justify-content: center
+    flex-shrink: 0
+    gap: 5px
+    width: 44px
+    height: 44px
+    padding: 0 10px
+    border: 0
+    border-radius: 8px
+    background: transparent
+    cursor: pointer
+    -webkit-tap-highlight-color: transparent
+
+    span
+      display: block
+      height: 2px
+      border-radius: 2px
+      background: $ink
+      transition: transform .2s ease, opacity .2s ease
+
+    &:focus-visible
+      outline: 2px solid $ink
+
+  &.is-menu-open .burger
+    span:nth-child(1)
+      transform: translateY(7px) rotate(45deg)
+
+    span:nth-child(2)
+      opacity: 0
+
+    span:nth-child(3)
+      transform: translateY(-7px) rotate(-45deg)
+
+@media (max-width: $bp-compact)
+  .main
+    gap: 16px
+
+    .menu
+      gap: 20px
+
+      li a
+        font-size: .95rem
+
+    .status
+      padding: 8px 14px
+      font-size: .85rem
+
+@media (max-width: $bp-menu)
+  .main
+    height: $header-h-mobile
+    gap: 12px
+
+    img
+      height: 32px
+
+    .status--bar
+      display: none
+
+    .burger
+      display: flex
+
+    .nav
+      position: absolute
+      top: 100%
+      left: 0
+      right: 0
+      flex-direction: column
+      align-items: stretch
+      gap: 16px
+      padding: 16px 24px 24px
+      max-height: calc(100vh - #{$header-h-mobile})
+      max-height: calc(100dvh - #{$header-h-mobile})
+      overflow-y: auto
+      overscroll-behavior: contain
+      background: $bg
+      border-bottom: 1px solid #e3e3e3
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .08)
+      visibility: hidden
+      opacity: 0
+      transform: translateY(-8px)
+      pointer-events: none
+      transition: opacity .2s ease, transform .2s ease, visibility .2s
+
+    &.is-menu-open .nav
+      visibility: visible
+      opacity: 1
+      transform: none
+      pointer-events: auto
+
+    .menu
+      flex-direction: column
+      gap: 4px
+
+      li a
+        display: block
+        padding: 12px 12px
+        border-radius: 6px
+        font-size: 1.05rem
+
+        &::after
+          display: none
+
+        &.is-active
+          font-weight: 600
+          box-shadow: inset 3px 0 0 $ink
+
+    .status--panel
+      display: flex
+      align-self: flex-start
+
+    .backdrop
+      display: block
+      position: fixed
+      top: $header-h-mobile
+      left: 0
+      right: 0
+      bottom: 0
+      z-index: -1
+      background: rgba(0, 0, 0, .35)
+      opacity: 0
+      visibility: hidden
+      pointer-events: none
+      transition: opacity .2s ease, visibility .2s
+
+    &.is-menu-open .backdrop
+      opacity: 1
+      visibility: visible
+      pointer-events: auto
+
+@media (max-width: $bp-small)
+  .main
+    gap: 8px
+
+    img
+      height: 30px
+
+    .nav
+      padding: 12px 16px 20px
+
+    .status--panel
+      align-self: stretch
+      justify-content: center
+      white-space: normal
+      text-align: center
+
+@media (prefers-reduced-motion: reduce)
+  .main
+    transition: none
+
+    .nav,
+    .backdrop,
+    .burger span,
+    .menu li a,
+    .menu li a::after
+      transition: none
+
+    .status.is-open .status-dot::after
+      animation: none
+
+@keyframes status-pulse
+  0%
+    transform: scale(1)
+    opacity: .6
+  100%
+    transform: scale(2.8)
+    opacity: 0

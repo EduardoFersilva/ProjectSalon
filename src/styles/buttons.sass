@@ -1,0 +1,44 @@
+@import '@/styles/colors'
+
+$accent-dark: #961526 !default
+
+=btn-base($height: 45px, $radius: 12px)
+  height: $height
+  padding: 0 28px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  border-radius: $radius
+  font-family: inherit
+  font-size: 0.99rem
+  font-weight: 600
+  cursor: pointer
+  transition: box-shadow 0.3s ease, background 0.3s ease
+
+=btn-primary($height: 45px, $radius: 12px)
+  +btn-base($height, $radius)
+  background: $accent
+  color: $on-accent
+  border: none
+  box-shadow: 0 6px 16px rgba(177, 24, 44, 0.25)
+
+  &:hover
+    background: $accent-dark
+    box-shadow: 0 12px 24px rgba(177, 24, 44, 0.3)
+
+  &:active
+    box-shadow: 0 2px 6px rgba(177, 24, 44, 0.3)
+
+=btn-secondary($height: 45px, $radius: 12px)
+  +btn-base($height, $radius)
+  background: $bg
+  color: $ink
+  border: 1px solid $ink
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12)
+
+  &:hover
+    background: #f4f4f4
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18)
+
+  &:active
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18)
